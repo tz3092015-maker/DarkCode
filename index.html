@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DarkCord</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}body{background:#313338;color:#dbdee1;height:100vh;display:flex;overflow:hidden}#auth{position:fixed;inset:0;background:#1e1f22;display:flex;align-items:center;justify-content:center;z-index:10}.box{background:#313338;padding:32px;border-radius:8px;width:100%;max-width:400px;box-shadow:0 8px 24px #0006}.box h2{color:#f2f3f5;text-align:center;margin-bottom:20px}.grp{margin-bottom:16px}.grp label{display:block;font-size:11px;font-weight:700;color:#b5bac1;text-transform:uppercase;margin-bottom:6px}.grp input{width:100%;padding:10px;background:#1e1f22;border:1px solid #1e1f22;border-radius:4px;color:#dbdee1;outline:none;font-size:14px}.grp input:focus{border-color:#5865f2}.btn{width:100%;padding:12px;background:#5865f2;color:#fff;border:none;border-radius:4px;font-weight:600;cursor:pointer;margin-bottom:12px}.btn:hover{background:#4752c4}.btn:disabled{background:#404249;cursor:not-allowed}.link{background:none;border:none;color:#00a8fc;font-size:13px;cursor:pointer}#st{font-size:13px;margin-top:10px;text-align:center;color:#f23f43;min-height:18px}.srv{width:72px;background:#1e1f22;display:flex;flex-direction:column;align-items:center;padding-top:12px}.ico{width:48px;height:48px;background:#5865f2;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}.chs{width:240px;background:#2b2d31;display:flex;flex-direction:column;justify-content:space-between}.hdr{height:48px;padding:0 16px;display:flex;align-items:center;font-weight:700;color:#f2f3f5;border-bottom:1px solid #1f2023}.lst{padding:12px 8px;flex:1;overflow-y:auto}.cat{font-size:12px;font-weight:700;color:#949ba4;text-transform:uppercase;padding:12px 8px 6px}.ch,.vch{padding:8px 10px;border-radius:4px;color:#949ba4;cursor:pointer;margin-bottom:2px;display:flex;align-items:center;gap:6px}.ch:hover,.vch:hover{background:#35373c;color:#dbdee1}.ch.act,.vch.act{background:#404249;color:#f2f3f5;font-weight:500}.vusers{padding-left:24px;margin-bottom:6px;display:flex;flex-direction:column;gap:4px}.vu{display:flex;align-items:center;gap:6px;font-size:13px;color:#b5bac1;padding:2px 4px}.vu-ava{width:20px;height:20px;border-radius:50%;background:#5865f2;font-size:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;background-size:cover;background-position:center}.vpanel{background:#232428;border-bottom:1px solid #1f2023;padding:8px 10px;display:none;align-items:center;justify-content:space-between}.vstat{font-size:12px;color:#23a559;font-weight:600}.vsub{font-size:11px;color:#949ba4}.vbtns{display:flex;gap:4px}.vbtn{background:#2b2d31;border:none;color:#dbdee1;padding:6px 8px;border-radius:4px;cursor:pointer;font-size:13px}.vbtn:hover{background:#35373c}.vbtn.off{color:#f23f43;background:#f23f4322}.usr{height:52px;background:#232428;padding:0 10px;display:flex;align-items:center;justify-content:space-between}.uinf{display:flex;align-items:center;gap:8px;overflow:hidden;flex:1}.ava{width:34px;height:34px;border-radius:50%;background:#5865f2;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;overflow:hidden;background-size:cover;background-position:center}#ua{cursor:pointer}#un{font-size:13px;font-weight:600;color:#f2f3f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;padding:4px;border-radius:4px}#un:hover{background:#35373c}.out{background:none;border:none;color:#b5bac1;cursor:pointer;font-size:12px;margin-left:6px}.out:hover{color:#f23f43}.chat{flex:1;display:flex;flex-direction:column}.msgs{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}.msg{display:flex;gap:14px}.msg:hover{background:#2e3035;margin:0 -16px;padding:4px 16px}.mh{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}.ma{font-weight:600;color:#f2f3f5;font-size:15px}.mt{font-size:11px;color:#949ba4}.mx{color:#dbdee1;font-size:15px;word-break:break-word}.mimg{max-width:320px;max-height:260px;border-radius:8px;margin-top:6px;cursor:pointer;display:block}.inp{padding:0 16px 24px}.frm{background:#383a40;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px}.frm input[type=text]{flex:1;background:none;border:none;color:#dbdee1;font-size:15px;outline:none}.ibtn{background:none;border:none;color:#b5bac1;font-size:18px;cursor:pointer}.sbtn{background:#5865f2;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;font-weight:600}</style></head><body>
+<div id="auth"><div class="box"><h2 id="at">Вход</h2><div class="grp" id="ng" style="display:none"><label>Никнейм</label><input type="text" id="nk" placeholder="Как тебя называть?"></div><div class="grp"><label>Email</label><input type="email" id="em" placeholder="user@example.com"></div><div class="grp"><label>Пароль (от 6 символов)</label><input type="password" id="pw" placeholder="••••••"></div><button class="btn" id="sb" disabled>Загрузка...</button><button class="link" id="tg">Нет аккаунта? Регистрация</button><div id="st"></div></div></div>
+<div class="srv"><div class="ico">DC</div></div>
+<div class="chs"><div><div class="hdr">Общий Сервер</div><div class="lst"><div class="cat">Текстовые каналы</div><div class="ch act" data-c="основной"># основной</div><div class="ch" data-c="игры"># игры</div><div class="ch" data-c="флудилка"># флудилка</div><div class="cat">Голосовые каналы</div><div class="vch" data-v="Основной">🔊 Основной</div><div class="vusers" id="vu-Основной"></div><div class="vch" data-v="Игровой">🔊 Игровой</div><div class="vusers" id="vu-Игровой"></div></div></div><div><div class="vpanel" id="vp"><div><div class="vstat">Голосовая связь</div><div class="vsub" id="vname">Основной</div></div><div class="vbtns"><button class="vbtn" id="bmute">🎤</button><button class="vbtn" id="bdeaf">🎧</button><button class="vbtn off" id="bdisc">📞</button></div></div><div class="usr"><input type="file" id="ai" accept="image/*" hidden><div class="uinf"><div class="ava" id="ua">U</div><div id="un">...</div></div><button class="out" id="lo">Выход</button></div></div></div>
+<div class="chat"><div class="hdr" id="cn"># основной</div><div class="msgs" id="mb"></div><div class="inp"><form class="frm" id="mf"><input type="file" id="fi" accept="image/*" hidden><button type="button" class="ibtn" id="ab">📎</button><input type="text" id="mi" placeholder="Написать в #основной" autocomplete="off"><button type="submit" class="sbtn">➤</button></form></div></div><div id="audios" hidden></div>
+<script>
+const defaultUrl = ['https:/','etdxrirvbkwkuixrupmq.supabase.co'].join('/');
+const defaultKey = 'sb_publishable_urRzdEe-bQGiqqQjb_yCBA_B0YA7B6j';
+
+const $ = id => document.getElementById(id);
+let db = null, isLogin = true, user = null, ch = 'основной', ids = new Set();
+let vChan = null, localStream = null, isMuted = false, isDeaf = false, peers = {}, voiceRoom = null;
+const rtcCfg = { iceServers: [{ urls: ['stun:stun.l', 'google.com:19302'].join('.') }] };
+
+function getNick(u) { return u?.user_metadata?.nick || u?.email?.split('@').at(0) || 'User'; }
+function getAva(u) { return u?.user_metadata?.avatar || ''; }
+function setAva(el, url, name) {
+    if (url) { el.textContent = ''; el.style.backgroundImage = `url("${url}")`; }
+    else { el.style.backgroundImage = 'none'; el.textContent = name.charAt(0).toUpperCase(); }
+}
+function updateUI() {
+    if (!user) return;
+    const n = getNick(user);
+    $('un').textContent = n;
+    setAva($('ua'), getAva(user), n);
+    if (voiceRoom && vChan) voiceRoom.track({ id: user.id, nick: n, ava: getAva(user), room: vChan });
+}
+
+const s = document.createElement('script');
+s.src = ['https:/','cdn.jsdelivr.net','npm','@supabase','supabase-js@2','dist','umd','supabase.min.js'].join('/');
+s.onload = () => {
+    if (!defaultKey) { $('st').textContent = 'Впишите defaultKey в код'; return; }
+    db = window.supabase.createClient(defaultUrl, defaultKey);
+    db.auth.onAuthStateChange((e, s) => {
+        user = s ? s.user : null;
+        $('auth').style.display = user ? 'none' : 'flex';
+        if (user) { updateUI(); load(); initVoice(); } else leaveVoice();
+    });
+    db.channel('msgs').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, p => add(p.new)).subscribe();
+    $('sb').disabled = false; $('sb').textContent = isLogin ? 'Войти' : 'Создать аккаунт';
+};
+document.head.appendChild(s);
+
+$('tg').onclick = () => { isLogin = !isLogin; $('ng').style.display = isLogin ? 'none' : 'block'; $('at').textContent = isLogin ? 'Вход' : 'Регистрация'; $('sb').textContent = isLogin ? 'Войти' : 'Создать аккаунт'; $('tg').textContent = isLogin ? 'Нет аккаунта? Регистрация' : 'Есть аккаунт? Войти'; $('st').textContent = ''; };
+$('sb').onclick = async () => {
+    const email = $('em').value.trim(), password = $('pw').value.trim(), nick = $('nk').value.trim();
+    $('st').style.color = '#f23f43';
+    if (!email || !password) return $('st').textContent = 'Заполните поля';
+    if (isLogin) { const { error } = await db.auth.signInWithPassword({ email, password }); if (error) $('st').textContent = error.message; }
+    else { const { error } = await db.auth.signUp({ email, password, options: { data: { nick: nick || email.split('@').at(0) } } }); if (error) $('st').textContent = error.message; else { $('st').style.color = '#23a559'; $('st').textContent = 'Готово! Нажмите «Войти».'; } }
+};
+$('un').onclick = async () => { if (!user || !db) return; const n = prompt('Новый ник:', getNick(user)); if (n && n.trim()) { const { data } = await db.auth.updateUser({ data: { nick: n.trim() } }); if (data?.user) { user = data.user; updateUI(); } } };
+$('ua').onclick = () => $('ai').click();
+$('ai').onchange = async e => {
+    const file = e.target.files.item(0); if (!file || !user || !db) return;
+    $('ua').style.opacity = '0.4';
+    const path = `ava_${user.id}_${Date.now()}.${file.name.split('.').pop()}`;
+    const { error } = await db.storage.from('chat-images').upload(path, file);
+    $('ai').value = ''; $('ua').style.opacity = '1';
+    if (error) return alert(error.message);
+    const { data: pub } = db.storage.from('chat-images').getPublicUrl(path);
+    const { data } = await db.auth.updateUser({ data: { avatar: pub.publicUrl } });
+    if (data?.user) { user = data.user; updateUI(); }
+};
+$('lo').onclick = async () => { await leaveVoice(); if (db) await db.auth.signOut(); };
+document.querySelectorAll('.ch').forEach(el => { el.onclick = () => { document.querySelectorAll('.ch').forEach(x => x.classList.remove('act')); el.classList.add('act'); ch = el.dataset.c; $('cn').textContent = '# ' + ch; $('mi').placeholder = 'Написать в #' + ch; load(); }; });
+
+function add(m) {
+    if (!m || m.channel !== ch || (m.id && ids.has(m.id))) return;
+    if (m.id) ids.add(m.id);
+    const n = m.username || m.user_email.split('@').at(0), t = new Date(m.created_at || Date.now()).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }), d = document.createElement('div');
+    d.className = 'msg';
+    d.innerHTML = `<div class="ava"></div><div><div class="mh"><span class="ma">${n}</span><span class="mt">${t}</span></div><div class="mx"></div></div>`;
+    setAva(d.firstElementChild, m.avatar_url, n);
+    if (m.content) d.lastElementChild.querySelector('.mx').textContent = m.content;
+    if (m.image_url) { const img = document.createElement('img'); img.src = m.image_url; img.className = 'mimg'; img.onclick = () => window.open(m.image_url, '_blank'); img.onload = () => { $('mb').scrollTop = $('mb').scrollHeight; }; d.lastElementChild.appendChild(img); }
+    $('mb').appendChild(d); $('mb').scrollTop = $('mb').scrollHeight;
+}
+async function load() { if (!db) return; $('mb').innerHTML = ''; ids.clear(); const { data } = await db.from('messages').select('*').eq('channel', ch).order('created_at', { ascending: true }).limit(50); if (data) data.forEach(add); }
+$('ab').onclick = () => $('fi').click();
+$('fi').onchange = async e => {
+    const file = e.target.files.item(0); if (!file || !user || !db) return;
+    const oldPh = $('mi').placeholder; $('mi').placeholder = 'Загрузка...';
+    const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${file.name.split('.').pop()}`;
+    const { error } = await db.storage.from('chat-images').upload(path, file);
+    $('fi').value = ''; $('mi').placeholder = oldPh;
+    if (error) return alert(error.message);
+    const { data: pub } = db.storage.from('chat-images').getPublicUrl(path), txt = $('mi').value.trim(); $('mi').value = '';
+    const { data } = await db.from('messages').insert({ user_email: user.email, username: getNick(user), avatar_url: getAva(user), channel: ch, content: txt, image_url: pub.publicUrl }).select();
+    if (data?.at(0)) add(data.at(0));
+};
+$('mf').onsubmit = async e => {
+    e.preventDefault(); const c = $('mi').value.trim(); if (!c || !user || !db) return; $('mi').value = '';
+    const { data } = await db.from('messages').insert({ user_email: user.email, username: getNick(user), avatar_url: getAva(user), channel: ch, content: c }).select();
+    if (data?.at(0)) add(data.at(0));
+};
+function initVoice() {
+    if (voiceRoom || !db || !user) return;
+    voiceRoom = db.channel('voice-lobby', { config: { presence: { key: user.id } } });
+    voiceRoom.on('presence', { event: 'sync' }, () => {
+        $('vu-Основной').innerHTML = ''; $('vu-Игровой').innerHTML = '';
+        const state = voiceRoom.presenceState(), active = new Set();
+        Object.values(state).forEach(list => {
+            const p = list.at(0); if (!p?.room) return;
+            const box = $('vu-' + p.room);
+            if (box) {
+                const div = document.createElement('div'); div.className = 'vu';
+                div.innerHTML = `<div class="vu-ava"></div><span></span>`;
+                setAva(div.firstElementChild, p.ava, p.nick); div.lastElementChild.textContent = p.nick;
+                box.appendChild(div);
+            }
+            if (vChan && p.room === vChan && p.id !== user.id) {
+                active.add(p.id);
+                if (!Object.prototype.hasOwnProperty.call(peers, p.id) && user.id < p.id) createPeer(p.id, true);
+            }
+        });
+        Object.keys(peers).forEach(pid => { if (!active.has(pid)) closePeer(pid); });
+    });
+    voiceRoom.on('broadcast', { event: 'webrtc' }, async ({ payload }) => {
+        if (!vChan || payload.to !== user.id || payload.room !== vChan) return;
+        const pc = peers[payload.from] || createPeer(payload.from, false);
+        if (payload.sdp) {
+            await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));
+            if (payload.sdp.type === 'offer') {
+                const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+                voiceRoom.send({ type: 'broadcast', event: 'webrtc', payload: { to: payload.from, from: user.id, room: vChan, sdp: pc.localDescription } });
+            }
+        } else if (payload.ice) { try { await pc.addIceCandidate(new RTCIceCandidate(payload.ice)); } catch (e) {} }
+    });
+    voiceRoom.subscribe();
+}
+
+function createPeer(pid, isOffer) {
+    const pc = new RTCPeerConnection(rtcCfg); peers[pid] = pc;
+    if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+    pc.onicecandidate = e => { if (e.candidate && voiceRoom) voiceRoom.send({ type: 'broadcast', event: 'webrtc', payload: { to: pid, from: user.id, room: vChan, ice: e.candidate } }); };
+    pc.ontrack = e => {
+        let aud = $('aud-' + pid);
+        if (!aud) { aud = document.createElement('audio'); aud.id = 'aud-' + pid; aud.autoplay = true; $('audios').appendChild(aud); }
+        aud.srcObject = e.streams.at(0); aud.muted = isDeaf;
+    };
+    if (isOffer) {
+        pc.onnegotiationneeded = async () => {
+            const off = await pc.createOffer(); await pc.setLocalDescription(off);
+            voiceRoom.send({ type: 'broadcast', event: 'webrtc', payload: { to: pid, from: user.id, room: vChan, sdp: pc.localDescription } });
+        };
+    }
+    return pc;
+}
+
+function closePeer(pid) { if (peers[pid]) { peers[pid].close(); delete peers[pid]; } const aud = $('aud-' + pid); if (aud) aud.remove(); }
+
+async function joinVoice(room) {
+    if (vChan === room) return; if (vChan) await leaveVoice();
+    try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { return alert('Разрешите доступ к микрофону в браузере.'); }
+    vChan = room; isMuted = false; isDeaf = false;
+    $('bmute').classList.remove('off'); $('bdeaf').classList.remove('off');
+    document.querySelectorAll('.vch').forEach(x => x.classList.toggle('act', x.dataset.v === room));
+    $('vp').style.display = 'flex'; $('vname').textContent = room;
+    if (voiceRoom) await voiceRoom.track({ id: user.id, nick: getNick(user), ava: getAva(user), room: vChan });
+}
+
+async function leaveVoice() {
+    Object.keys(peers).forEach(closePeer);
+    if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+    vChan = null; document.querySelectorAll('.vch').forEach(x => x.classList.remove('act'));
+    $('vp').style.display = 'none'; if (voiceRoom) await voiceRoom.untrack();
+}
+
+document.querySelectorAll('.vch').forEach(el => { el.onclick = () => joinVoice(el.dataset.v); });
+$('bdisc').onclick = leaveVoice;
+$('bmute').onclick = () => { isMuted = !isMuted; if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = !isMuted); $('bmute').classList.toggle('off', isMuted); };
+$('bdeaf').onclick = () => { isDeaf = !isDeaf; document.querySelectorAll('#audios audio').forEach(a => a.muted = isDeaf); $('bdeaf').classList.toggle('off', isDeaf); };
+</script>
+</body>
+</html>
+
+
